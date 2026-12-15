@@ -20,7 +20,17 @@ public enum ErrorCode {
 
     private final HttpStatus status;
     private final String message;
-    ErrorCode(HttpStatus status, String message) { this.status = status; this.message = message; }
-    public HttpStatus status() { return status; }
-    public String message() { return message; }
+
+    ErrorCode(HttpStatus status, String message) {
+        this.status = status;
+        this.message = message;
+    }
+
+    public HttpStatus status() {
+        return status;
+    }
+
+    public String message() {
+        return message;
+    }
 }

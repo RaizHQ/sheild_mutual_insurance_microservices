@@ -6,10 +6,16 @@ import org.springframework.web.server.ResponseStatusException;
 public class ClaimException extends ResponseStatusException {
     private final ErrorCode code;
 
-    public ClaimException(ErrorCode code) { this(code, null); }
+    public ClaimException(ErrorCode code) {
+        this(code, null);
+    }
+
     public ClaimException(ErrorCode code, Throwable cause) {
         super(code.status(), code.message(), cause);
         this.code = code;
     }
-    public ErrorCode code() { return code; }
+
+    public ErrorCode code() {
+        return code;
+    }
 }

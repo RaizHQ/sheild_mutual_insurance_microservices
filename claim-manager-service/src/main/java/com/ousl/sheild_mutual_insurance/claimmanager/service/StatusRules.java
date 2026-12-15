@@ -2,12 +2,16 @@ package com.ousl.sheild_mutual_insurance.claimmanager.service;
 
 import java.util.Locale;
 
-/** Interpret status text independently of capitalization and common separators. */
+/**
+ * Interpret status text independently of capitalization and common separators.
+ */
 public final class StatusRules {
-    private StatusRules() {}
+    private StatusRules() {
+    }
 
     public static String normalize(String value) {
-        if (value == null) return "";
+        if (value == null)
+            return "";
         String text = value.strip().toLowerCase(Locale.ROOT)
                 .replaceAll("[\\s\\p{Z}\\p{Pd}_]+", "_")
                 .replaceAll("^_+|_+$", "");
@@ -44,6 +48,6 @@ public final class StatusRules {
         String next = normalize(to);
         return ("under_review".equals(current) && "processed".equals(next))
                 || ("technical_issue".equals(current)
-                && ("active".equals(next) || "under_review".equals(next)));
+                        && ("active".equals(next) || "under_review".equals(next)));
     }
 }

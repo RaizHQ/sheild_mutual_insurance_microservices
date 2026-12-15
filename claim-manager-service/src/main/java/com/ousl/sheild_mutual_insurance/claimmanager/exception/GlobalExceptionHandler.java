@@ -31,14 +31,14 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         return respond(ex, ex.code(), request);
     }
 
-    @ExceptionHandler({DataAccessResourceFailureException.class,
-            TransientDataAccessResourceException.class, CannotCreateTransactionException.class})
+    @ExceptionHandler({ DataAccessResourceFailureException.class,
+            TransientDataAccessResourceException.class, CannotCreateTransactionException.class })
     public ResponseEntity<Object> handleDatabase(Exception ex, WebRequest request) {
         return respond(ex, ErrorCode.DATABASE_UNAVAILABLE, request);
     }
 
-    @ExceptionHandler({DataIntegrityViolationException.class, OptimisticLockingFailureException.class,
-            PessimisticLockingFailureException.class})
+    @ExceptionHandler({ DataIntegrityViolationException.class, OptimisticLockingFailureException.class,
+            PessimisticLockingFailureException.class })
     public ResponseEntity<Object> handleConflict(Exception ex, WebRequest request) {
         return respond(ex, ErrorCode.DATA_CONFLICT, request);
     }
@@ -65,7 +65,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         } else if (ex instanceof MethodArgumentNotValidException validation) {
             mapped = ErrorCode.INVALID_REQUEST;
             validation.getBindingResult().getFieldErrors().forEach(error -> {
-                // Do not echo rejected values or custom validation messages containing user input.
+                // Do not echo rejected values or custom validation messages containing user
+                // input.
                 String field = error.getField().replaceAll("([a-z0-9])([A-Z])", "$1_$2").toLowerCase(Locale.ROOT);
                 fields.putIfAbsent(field, switch (String.valueOf(error.getCode())) {
                     case "NotBlank", "NotNull" -> "is required";
@@ -76,7 +77,8 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
             });
         } else if (ex instanceof HttpMessageNotReadableException) {
             mapped = ErrorCode.INVALID_JSON;
-        } else if (ex instanceof DataAccessResourceFailureException || ex instanceof TransientDataAccessResourceException
+        } else if (ex instanceof DataAccessResourceFailureException
+                || ex instanceof TransientDataAccessResourceException
                 || ex instanceof CannotCreateTransactionException) {
             mapped = ErrorCode.DATABASE_UNAVAILABLE;
         } else if (ex instanceof DataIntegrityViolationException || ex instanceof OptimisticLockingFailureException
@@ -85,7 +87,10 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         } else if (status.value() == 500) {
             mapped = ErrorCode.INTERNAL_SERVER_ERROR;
         }
-        if (mapped != null) { code = mapped.name(); message = mapped.message(); }
+        if (mapped != null) {
+            code = mapped.name();
+            message = mapped.message();
+        }
         String errorId = UUID.randomUUID().toString();
         Map<String, Object> response = new LinkedHashMap<>();
         response.put("timestamp", Instant.now().toString());
@@ -94,9 +99,12 @@ public class GlobalExceptionHandler extends ResponseEntityExceptionHandler {
         response.put("message", message);
         response.put("error_id", errorId);
         response.put("field_errors", fields);
-        // Do not log bodies, credentials, customer data or exception messages that may contain them.
-        if (status.is5xxServerError()) LOG.error("Request failure error_id={} code={} type={}", errorId, code, ex.getClass().getName());
-        else LOG.debug("Request rejected error_id={} code={}", errorId, code);
+        // Do not log bodies, credentials, customer data or exception messages that may
+        // contain them.
+        if (status.is5xxServerError())
+            LOG.error("Request failure error_id={} code={} type={}", errorId, code, ex.getClass().getName());
+        else
+            LOG.debug("Request rejected error_id={} code={}", errorId, code);
         return super.handleExceptionInternal(ex, response, headers, status, request);
     }
 }
