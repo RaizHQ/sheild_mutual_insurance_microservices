@@ -23,7 +23,7 @@ public class LocalController {
     return service.manual(req);
 }
 
- @PostMapping("/internal/claim-manager/ai_result_to_claim_manager") 
+ @PostMapping("internal/claim-manager/ai_result_to_claim_manager") 
  public AiReceipt ai(
     @Valid 
     @RequestBody 

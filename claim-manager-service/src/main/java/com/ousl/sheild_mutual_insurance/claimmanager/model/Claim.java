@@ -26,4 +26,5 @@ public class Claim {
 
     public Claim() {
     }
+
 }

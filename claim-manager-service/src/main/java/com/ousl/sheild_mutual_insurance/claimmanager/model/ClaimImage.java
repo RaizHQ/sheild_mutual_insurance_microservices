@@ -13,4 +13,7 @@ public class ClaimImage {
 
     public ClaimImage() {
     }
+
+
+    
 }

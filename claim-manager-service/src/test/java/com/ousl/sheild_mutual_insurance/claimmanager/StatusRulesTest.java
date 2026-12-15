@@ -5,20 +5,25 @@ import org.junit.jupiter.api.Test;
 import static org.junit.jupiter.api.Assertions.*;
 
 class StatusRulesTest {
-    @Test void mapsAssessment() {
+    @Test
+    void mapsAssessment() {
         assertEquals("processed", StatusRules.fromAssessment("complete", false));
         assertEquals("under_review", StatusRules.fromAssessment(" COMPLETED ", true));
         assertEquals("technical_issue", StatusRules.fromAssessment("Retryable Failure", false));
         assertEquals("technical_issue", StatusRules.fromAssessment("PERMANENT-FAILURE", false));
         assertEquals("technical_issue", StatusRules.fromAssessment("Unrecognized result text", false));
     }
-    @Test void manualRules() {
+
+    @Test
+    void manualRules() {
         assertTrue(StatusRules.manualAllowed("Under Review", " PROCESSED "));
         assertFalse(StatusRules.manualAllowed("pending", "processed"));
         assertTrue(StatusRules.manualAllowed("technical-issue", "ACTIVE"));
         assertFalse(StatusRules.manualAllowed("under_review", "some other text"));
     }
-    @Test void normalizesText() {
+
+    @Test
+    void normalizesText() {
         assertEquals("not_valid", StatusRules.normalize("Invalid"));
         assertEquals("not_valid", StatusRules.normalize(" Not Valid "));
         assertEquals("under_review", StatusRules.normalize("UNDER---REVIEW"));
