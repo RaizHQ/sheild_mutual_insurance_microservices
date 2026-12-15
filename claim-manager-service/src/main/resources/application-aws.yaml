@@ -1,0 +1,13 @@
+spring:
+  datasource:
+    url: ${DB_URL}
+    username: ${DB_USER}
+    password: ${DB_PASS}
+  jpa:
+    hibernate:
+      ddl-auto: validate
+app:
+  sqs:
+    region: ${AWS_REGION:ap-southeast-2}
+    result-url: ${AI_RESULT_QUEUE_URL}
+    notification-url: ${CLAIM_NOTIFICATION_QUEUE_URL}
