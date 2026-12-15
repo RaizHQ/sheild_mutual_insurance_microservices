@@ -9,7 +9,8 @@ import org.slf4j.LoggerFactory;
 @Profile("local | test | integration")
 public class LocalPublisher implements NotificationPublisher {
     public void publish(Notification e) {
-        LoggerFactory.getLogger(getClass()).info("SIMULATED notification event={} claim={} status={} version={}",
-                e.eventId(), e.claimId(), e.status(), e.statusVersion());
+        LoggerFactory.getLogger(getClass()).info(
+                "SIMULATED notification event={} claim={} status={} version={} email={}",
+                e.eventId(), e.claimId(), e.status(), e.statusVersion(), e.email());
     }
 }

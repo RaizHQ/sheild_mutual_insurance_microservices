@@ -2,6 +2,7 @@ package com.ousl.sheild_mutual_insurance.claimmanager.dto;
 
 import jakarta.validation.constraints.*;
 import java.time.Instant;
+import com.fasterxml.jackson.annotation.JsonProperty;
 
 public final class ApiDtos {
     private ApiDtos() {
@@ -66,6 +67,15 @@ public final class ApiDtos {
             Instant occurredAt) {
     }
 
+    public record ClaimStatusNotificationPayload(
+        @JsonProperty("claim_id") String claimId,
+        @JsonProperty("status") String status,
+        @JsonProperty("email") String email) {
+    }
+
     public record AiReceipt(String result, String claimStatus) {
     }
+
+    
+
 }

@@ -26,7 +26,8 @@ public class OutboxRelay {
             try {
                 worker.send(event.eventId);
             } catch (RuntimeException ex) {
-                LoggerFactory.getLogger(getClass()).warn("Outbox worker failed for {}", event.eventId);
+                //LoggerFactory.getLogger(getClass()).warn("Outbox worker failed for {}", event.eventId);
+                LoggerFactory.getLogger(getClass()).warn("Outbox worker failed for {}: {}", event.eventId, ex.getMessage());
             }
         }
     }
@@ -56,7 +57,7 @@ class OutboxWorker {
             e.publishedAt = Instant.now();
         } catch (RuntimeException ex) {
             e.nextAttemptAt = Instant.now().plusSeconds(Math.min(300, 1L << Math.min(e.attempts, 8)));
-            LoggerFactory.getLogger(getClass()).warn("Notification event {} failed; retry scheduled", id);
+            LoggerFactory.getLogger(getClass()).warn("Notification event {} failed ({}); retry scheduled", id, ex.getMessage());
         }
     }
 }

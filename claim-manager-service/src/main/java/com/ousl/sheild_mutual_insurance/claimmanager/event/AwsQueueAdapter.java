@@ -33,8 +33,20 @@ public class AwsQueueAdapter implements NotificationPublisher {
         this.notificationQueue = notificationQueue;
     }
 
+    @Override
     public void publish(Notification event) {
-        sqs.sendMessage(b -> b.queueUrl(notificationQueue).messageBody(json.writeValueAsString(event)));
+        var payload = new ClaimStatusNotificationPayload(
+                event.claimId(),
+                event.status(),
+                event.email());
+        String body = json.writeValueAsString(payload);
+        sqs.sendMessage(b -> {
+            b.queueUrl(notificationQueue).messageBody(body);
+            if (notificationQueue != null && notificationQueue.endsWith(".fifo")) {
+                b.messageGroupId(event.claimId())
+                .messageDeduplicationId(event.eventId());
+            }
+        });
     }
 
     @Scheduled(fixedDelay = 1000)
